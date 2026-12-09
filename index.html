@@ -243,13 +243,10 @@ label.f{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:14p
 .toast:not(.on){visibility:hidden}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--olive);color:var(--cream);padding:14px 22px;border-radius:999px;font-weight:500;z-index:120;transition:transform .3s ease;max-width:calc(100% - 40px);box-shadow:0 18px 40px -12px rgba(0,0,0,.4)}
 .toast.on{transform:translateX(-50%) translateY(0)}
-.demo-bar{background:var(--lime);color:var(--olive);text-align:center;font-size:13px;font-weight:600;padding:8px 16px;display:none}
-.demo-bar.on{display:block}
 </style>
 </head>
 <body>
 
-<div class="demo-bar" id="demoBar">Look-only preview of your WordPress home page. Payments and videos are simulated here. The real site is the Life of Bibi theme + plugin installed on WordPress.</div>
 
 <header class="top">
   <div class="wrap">
@@ -811,7 +808,7 @@ async function loadMe(){ if (S.demo) return; try { S.me = await api('/api/me'); 
     S.courses = await api('/api/courses');
     await loadMe();
   } catch {
-    S.demo = true; S.courses = DEMO_COURSES; $('#demoBar').classList.add('on');
+    S.demo = true; S.courses = DEMO_COURSES;
   }
   renderAll(); route();
 
